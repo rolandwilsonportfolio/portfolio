@@ -263,6 +263,86 @@
   }
   .sao dd:last-child{margin-bottom:0;}
 
+  /* ---------- PIPELINE DIAGRAM ---------- */
+  .pipeline{
+    margin-top:26px;
+    padding-top:24px;
+    border-top:1px dashed var(--line);
+  }
+  .pipe-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .pipe-note{
+    font-family:var(--display);
+    font-size:11px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    font-style:normal;
+  }
+  .pipe-flow{
+    display:grid;
+    grid-template-columns:auto 28px 1fr 28px auto;
+    align-items:center;
+    gap:0;
+  }
+  .pipe-io{
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px 14px;
+    min-width:104px;
+    background:var(--paper);
+  }
+  .pipe-io.io-out{
+    border-color:rgba(14,111,100,.35);
+    background:rgba(14,111,100,.06);
+    position:relative;
+  }
+  .pipe-io.io-out::before{
+    content:"";
+    position:absolute;top:-1px;left:-1px;right:-1px;
+    height:3px;background:var(--amber);border-radius:4px 4px 0 0;
+  }
+  .io-num{font-family:var(--display);font-weight:600;font-size:24px;color:var(--ink);letter-spacing:-0.01em;line-height:1;}
+  .io-out .io-num{color:var(--teal-2);}
+  .io-lbl{font-family:var(--serif);font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.35;}
+  .pipe-arrow{font-family:var(--display);font-size:20px;color:var(--teal);text-align:center;}
+  .pipe-modes{display:flex;flex-direction:column;gap:8px;padding:0 4px;}
+  .mode{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:11px 14px;
+    background:var(--card);
+  }
+  .mtag{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--teal);
+    border-radius:3px;
+    padding:4px 8px;
+    flex:0 0 auto;
+    margin-top:1px;
+  }
+  .mtxt{font-family:var(--serif);font-size:14px;color:var(--text);line-height:1.4;}
+
+  @media (max-width:760px){
+    .pipe-flow{grid-template-columns:1fr;gap:10px;}
+    .pipe-arrow{transform:rotate(90deg);}
+    .pipe-io{min-width:0;}
+  }
+
   /* ---------- TIMELINE ---------- */
   .track{padding:64px 0 56px;border-top:1px solid var(--line);}
   .tl-item{
@@ -440,7 +520,7 @@
         <h2>What the portfolio carries, and what moved.</h2>
       </div>
       <div class="metric-grid">
-        <div class="metric"><div class="num">4</div><div class="lbl">certification programs owned end to end</div></div>
+        <div class="metric"><div class="num">4</div><div class="lbl">programs owned end to end</div></div>
         <div class="metric"><div class="num">15</div><div class="lbl">program publishing portfolio</div></div>
         <div class="metric"><div class="num">3,000+</div><div class="lbl">monthly exam deliveries on the flagship program</div></div>
         <div class="metric"><div class="num">$450K+</div><div class="lbl">annual budget overseen</div></div>
@@ -478,6 +558,30 @@
           <dt>Outcome</dt>
           <dd>The cycle dropped from about six weeks to under one, roughly an 85% reduction, while processing 200 or more items per batch. Manual review became consistent, SME workload fell, and upstream content development moved faster.</dd>
         </dl>
+
+        <div class="pipeline">
+          <div class="pipe-head">
+            <span class="eyebrow">System concept</span>
+            <span class="pipe-note">Illustrative diagram of the approach, not the production tool</span>
+          </div>
+          <div class="pipe-flow">
+            <div class="pipe-io">
+              <div class="io-num">200+</div>
+              <div class="io-lbl">items per batch in</div>
+            </div>
+            <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipe-modes">
+              <div class="mode"><span class="mtag">Mode 1</span><span class="mtxt">Screens each batch across multiple quality dimensions and returns structured, scored feedback</span></div>
+              <div class="mode"><span class="mtag">Mode 2</span><span class="mtxt">Auto-remediates style and formatting violations before publication</span></div>
+              <div class="mode"><span class="mtag">Mode 3</span><span class="mtxt">Generates structured draft content from framework documents</span></div>
+            </div>
+            <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipe-io io-out">
+              <div class="io-num">&lt;1 wk</div>
+              <div class="io-lbl">review-ready, from ~6 weeks</div>
+            </div>
+          </div>
+        </div>
       </article>
 
       <!-- Case 2 -->
@@ -493,7 +597,7 @@
           <dt>Situation</dt>
           <dd>Annual release output was capped at five, with delivery dependent on manual, one-off coordination that did not scale.</dd>
           <dt>Approach</dt>
-          <dd>I built repeatable delivery processes and standardized the operational workflows behind new programs, localizations, and updated exam forms.</dd>
+          <dd>I built repeatable delivery processes and standardized the operational workflows behind new program launches, localizations, and recurring release updates.</dd>
           <dt>Outcome</dt>
           <dd>Annual throughput scaled from 5 to 13 releases, a 160% increase, with no added headcount.</dd>
         </dl>
@@ -553,8 +657,8 @@
           <div class="tl-co">Snowflake</div>
           <div class="tl-place">Charlotte, NC (Remote)</div>
           <div class="tl-roles">
-            <div class="tl-role"><span class="ry">Mar 2026 - Present</span><span>Certification Publication and Development Program Manager</span></div>
-            <div class="tl-role"><span class="ry">Mar 2025 - Mar 2026</span><span>Certification Development Program Manager</span></div>
+            <div class="tl-role"><span class="ry">Mar 2026 - Present</span><span>Program Manager, Certification Publication and Development</span></div>
+            <div class="tl-role"><span class="ry">Mar 2025 - Mar 2026</span><span>Program Manager, Certification Development</span></div>
             <div class="tl-role"><span class="ry">Mar 2024 - Mar 2025</span><span>Exam Development Coordinator</span></div>
           </div>
           <span class="badge">Promoted twice in two years</span>
