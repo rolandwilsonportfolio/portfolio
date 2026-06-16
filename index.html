@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roland Wilson | Program Management Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14202A;
+    --ink-2:#1B2C38;
+    --paper:#F4F6F7;
+    --card:#FFFFFF;
+    --text:#2A3942;
+    --muted:#61727B;
+    --muted-light:#9FB2BB;
+    --teal:#0E6F64;
+    --teal-2:#0B504A;
+    --amber:#E0A33E;
+    --line:#E2E8EA;
+    --line-dark:rgba(255,255,255,0.12);
+    --display:'Space Grotesk','Segoe UI',system-ui,-apple-system,sans-serif;
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--serif);
+    color:var(--text);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+
+  .eyebrow{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:#EAF0F2;
+    padding:84px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .eyebrow{color:#54B8AC;}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(40px,7vw,72px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    color:#FBFCFC;
+    margin:18px 0 22px;
+    max-width:15ch;
+  }
+  .hero .lede{
+    font-size:clamp(17px,2.3vw,21px);
+    line-height:1.55;
+    color:#C5D2D8;
+    max-width:54ch;
+  }
+  .hero .meta{
+    font-family:var(--display);
+    font-size:13.5px;
+    letter-spacing:.01em;
+    color:var(--muted-light);
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 18px;
+    align-items:center;
+  }
+  .hero .meta a{color:var(--muted-light);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:1px;}
+  .hero .meta a:hover{color:#fff;border-color:#fff;}
+  .hero .meta .dot{opacity:.4;}
+  .hero .name{color:#EAF0F2;font-weight:600;}
+
+  /* ---------- COMPRESSION SIGNATURE ---------- */
+  .signature{
+    margin-top:52px;
+    border:1px solid var(--line-dark);
+    background:var(--ink-2);
+    border-radius:4px;
+    padding:30px 32px 34px;
+  }
+  .signature .sig-label{
+    font-family:var(--display);
+    font-size:11.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#8FA6AF;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:24px;
+  }
+  .signature .sig-label .pct{color:var(--amber);font-weight:600;letter-spacing:.04em;}
+  .bar-row{display:flex;align-items:center;gap:18px;margin-bottom:16px;}
+  .bar-row:last-of-type{margin-bottom:0;}
+  .bar-tag{
+    font-family:var(--display);
+    font-size:13px;
+    width:150px;
+    flex:0 0 150px;
+    color:#B7C6CC;
+    letter-spacing:.01em;
+  }
+  .bar-track{flex:1;height:22px;position:relative;}
+  .bar-fill{
+    height:100%;
+    border-radius:3px;
+    width:0;
+    transition:width 1.1s cubic-bezier(.22,.61,.36,1);
+  }
+  .bar-before .bar-fill{background:linear-gradient(90deg,#3A4F5B,#2A3C46);}
+  .bar-after .bar-fill{background:linear-gradient(90deg,var(--teal),#13897C);box-shadow:0 0 0 1px rgba(84,184,172,.35) inset;}
+  .reveal-on .bar-before .bar-fill{width:100%;}
+  .reveal-on .bar-after .bar-fill{width:16.5%;}
+  .bar-after .recovered{
+    position:absolute;
+    top:0;left:16.5%;right:0;height:100%;
+    border-left:2px solid var(--amber);
+    display:flex;align-items:center;
+    padding-left:12px;
+    opacity:0;
+    transition:opacity .6s ease 1s;
+  }
+  .reveal-on .bar-after .recovered{opacity:1;}
+  .recovered span{
+    font-family:var(--display);
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--amber);
+  }
+  .sig-caption{
+    font-family:var(--serif);
+    color:#AFC0C7;
+    font-size:15px;
+    margin-top:24px;
+    max-width:62ch;
+  }
+
+  /* ---------- RESULTS STRIP ---------- */
+  .results{padding:72px 0 64px;border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:38px;}
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(22px,3vw,28px);
+    color:var(--ink);
+    letter-spacing:-0.01em;
+    margin-top:10px;
+  }
+  .metric-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .metric{
+    background:var(--card);
+    padding:26px 24px 24px;
+  }
+  .metric .num{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:32px;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    line-height:1;
+  }
+  .metric .num .arrow{color:var(--teal);font-weight:500;margin:0 2px;}
+  .metric .lbl{
+    font-family:var(--serif);
+    font-size:13.5px;
+    color:var(--muted);
+    margin-top:12px;
+    line-height:1.4;
+  }
+
+  /* ---------- CASE STUDIES ---------- */
+  .work{padding:72px 0 56px;}
+  .work .section-head p{
+    font-family:var(--serif);
+    color:var(--muted);
+    font-size:16px;
+    margin-top:14px;
+    max-width:56ch;
+  }
+  .case{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:34px 36px 32px;
+    margin-bottom:22px;
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  .case.in{opacity:1;transform:none;}
+  .case-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;
+    margin-bottom:22px;
+  }
+  .case-top h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:23px;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+    margin-top:6px;
+  }
+  .chip{
+    font-family:var(--display);
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--teal-2);
+    background:rgba(14,111,100,.08);
+    border:1px solid rgba(14,111,100,.20);
+    border-radius:100px;
+    padding:7px 15px;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .chip .arrow{color:var(--teal);margin:0 5px;}
+  .sao{display:grid;grid-template-columns:90px 1fr;gap:6px 22px;}
+  .sao dt{
+    font-family:var(--display);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    padding-top:5px;
+  }
+  .sao dd{
+    font-family:var(--serif);
+    font-size:16px;
+    color:var(--text);
+    margin-bottom:18px;
+    line-height:1.6;
+  }
+  .sao dd:last-child{margin-bottom:0;}
+
+  /* ---------- TIMELINE ---------- */
+  .track{padding:64px 0 56px;border-top:1px solid var(--line);}
+  .tl-item{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:28px;
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .tl-item:last-child{border-bottom:none;}
+  .tl-when{
+    font-family:var(--display);
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:.01em;
+    padding-top:3px;
+  }
+  .tl-co{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .tl-place{font-family:var(--display);font-size:12.5px;color:var(--muted);letter-spacing:.02em;}
+  .tl-roles{margin-top:14px;display:flex;flex-direction:column;gap:7px;}
+  .tl-role{
+    font-family:var(--serif);
+    font-size:15px;
+    color:var(--text);
+    display:flex;
+    gap:12px;
+    align-items:baseline;
+  }
+  .tl-role .ry{font-family:var(--display);font-size:12px;color:var(--muted);flex:0 0 130px;}
+  .badge{
+    display:inline-block;
+    font-family:var(--display);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--teal-2);
+    background:rgba(14,111,100,.08);
+    border:1px solid rgba(14,111,100,.20);
+    border-radius:3px;
+    padding:3px 9px;
+    margin-top:14px;
+  }
+  .tl-note{font-family:var(--serif);font-size:15px;color:var(--text);margin-top:12px;line-height:1.55;}
+  .tl-note strong{color:var(--teal-2);font-weight:600;}
+
+  .toolkit{
+    margin-top:40px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+  }
+  .toolkit .eyebrow{margin-right:6px;}
+  .tool{
+    font-family:var(--display);
+    font-size:13.5px;
+    color:var(--text);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:6px 13px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:#EAF0F2;padding:72px 0 64px;}
+  .contact .eyebrow{color:#54B8AC;}
+  .contact h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(30px,5vw,48px);
+    color:#FBFCFC;
+    letter-spacing:-0.02em;
+    margin:14px 0 26px;
+  }
+  .contact p{color:#C5D2D8;font-size:17px;max-width:52ch;margin-bottom:30px;}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center;}
+  .btn{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:15px;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:4px;
+    display:inline-block;
+  }
+  .btn-primary{background:var(--teal);color:#fff;}
+  .btn-primary:hover{background:#13897C;}
+  .btn-ghost{color:#C5D2D8;border:1px solid var(--line-dark);}
+  .btn-ghost:hover{color:#fff;border-color:rgba(255,255,255,.4);}
+  .contact .loc{font-family:var(--display);font-size:13px;color:var(--muted-light);margin-top:26px;letter-spacing:.02em;}
+
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:760px){
+    .wrap{padding:0 22px;}
+    .hero{padding:60px 0 52px;}
+    .signature{padding:24px 22px 28px;}
+    .bar-row{flex-direction:column;align-items:stretch;gap:7px;}
+    .bar-tag{width:auto;flex:none;}
+    .metric-grid{grid-template-columns:repeat(2,1fr);}
+    .sao{grid-template-columns:1fr;gap:2px;}
+    .sao dt{padding-top:14px;}
+    .sao dd{margin-bottom:4px;}
+    .tl-item{grid-template-columns:1fr;gap:8px;}
+    .tl-role{flex-direction:column;gap:1px;}
+    .tl-role .ry{flex:none;}
+    .case{padding:26px 22px 24px;}
+  }
+  @media (max-width:430px){
+    .metric-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:38px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important;}
+    .bar-before .bar-fill{width:100%;}
+    .bar-after .bar-fill{width:16.5%;}
+    .bar-after .recovered{opacity:1;}
+    .case{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Program management portfolio</span>
+      <h1>I find the bottleneck, then I remove it.</h1>
+      <p class="lede">Seven years owning complex programs end to end in enterprise SaaS. I trace workflow friction to its root cause and build scalable fixes, including a production AI platform I shipped without engineering support.</p>
+      <div class="meta">
+        <span class="name">Roland Wilson</span>
+        <span class="dot">/</span>
+        <span>Program Manager, Operations and AI-Enabled Workflow Automation</span>
+        <span class="dot">/</span>
+        <span>Charlotte, NC (Remote)</span>
+        <span class="dot">/</span>
+        <a href="mailto:rolandwilson.rlw@gmail.com">rolandwilson.rlw@gmail.com</a>
+      </div>
+
+      <div class="signature" id="sig">
+        <div class="sig-label">
+          <span>Flagship result: review cycle compression</span>
+          <span class="pct">~85% faster</span>
+        </div>
+        <div class="bar-row bar-before">
+          <span class="bar-tag">Before: ~6 weeks</span>
+          <span class="bar-track"><span class="bar-fill"></span></span>
+        </div>
+        <div class="bar-row bar-after">
+          <span class="bar-tag">After: under 1 week</span>
+          <span class="bar-track">
+            <span class="bar-fill"></span>
+            <span class="recovered"><span>weeks recovered every cycle</span></span>
+          </span>
+        </div>
+        <p class="sig-caption">A self-built, three-mode AI platform took a manual review cycle from about six weeks to under one, processing more than 200 items per batch.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESULTS -->
+  <section class="results">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Scope and results</span>
+        <h2>What the portfolio carries, and what moved.</h2>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">4</div><div class="lbl">certification programs owned end to end</div></div>
+        <div class="metric"><div class="num">15</div><div class="lbl">program publishing portfolio</div></div>
+        <div class="metric"><div class="num">3,000+</div><div class="lbl">monthly exam deliveries on the flagship program</div></div>
+        <div class="metric"><div class="num">$450K+</div><div class="lbl">annual budget overseen</div></div>
+        <div class="metric"><div class="num">5<span class="arrow">&rarr;</span>13</div><div class="lbl">annual releases, a 160% increase, no added headcount</div></div>
+        <div class="metric"><div class="num">~85%</div><div class="lbl">faster content review cycle</div></div>
+        <div class="metric"><div class="num">25%</div><div class="lbl">reduction in content obsolescence</div></div>
+        <div class="metric"><div class="num">2x</div><div class="lbl">promotions at Snowflake in two years</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Selected work</span>
+        <h2>Four levers, four results.</h2>
+        <p>Each of these started the same way: a recurring delay nobody had traced to its source. Each ends with a process that holds without me in the room.</p>
+      </div>
+
+      <!-- Case 1 -->
+      <article class="case">
+        <div class="case-top">
+          <div>
+            <span class="eyebrow">Review velocity</span>
+            <h3>A six-week review cycle, rebuilt as software</h3>
+          </div>
+          <span class="chip">~6 weeks <span class="arrow">&rarr;</span> under 1 week</span>
+        </div>
+        <dl class="sao">
+          <dt>Situation</dt>
+          <dd>Two compounding manual review bottlenecks stretched the content review cycle to about six weeks. Quality checks ran by hand across batches of 200 or more items and came back inconsistent.</dd>
+          <dt>Approach</dt>
+          <dd>I self-initiated and built a three-mode platform in a no-code environment, without engineering support. Mode 1 screens each batch across multiple quality dimensions and returns structured, scored feedback. Mode 2 auto-remediates style and formatting violations before publication. Mode 3 generates structured draft content from framework documents.</dd>
+          <dt>Outcome</dt>
+          <dd>The cycle dropped from about six weeks to under one, roughly an 85% reduction, while processing 200 or more items per batch. Manual review became consistent, SME workload fell, and upstream content development moved faster.</dd>
+        </dl>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="case">
+        <div class="case-top">
+          <div>
+            <span class="eyebrow">Release throughput</span>
+            <h3>From one-off coordination to a repeatable release engine</h3>
+          </div>
+          <span class="chip">5 <span class="arrow">&rarr;</span> 13 releases</span>
+        </div>
+        <dl class="sao">
+          <dt>Situation</dt>
+          <dd>Annual release output was capped at five, with delivery dependent on manual, one-off coordination that did not scale.</dd>
+          <dt>Approach</dt>
+          <dd>I built repeatable delivery processes and standardized the operational workflows behind new programs, localizations, and updated exam forms.</dd>
+          <dt>Outcome</dt>
+          <dd>Annual throughput scaled from 5 to 13 releases, a 160% increase, with no added headcount.</dd>
+        </dl>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="case">
+        <div class="case-top">
+          <div>
+            <span class="eyebrow">Cycle time</span>
+            <h3>Cutting development timelines in half</h3>
+          </div>
+          <span class="chip">6 months <span class="arrow">&rarr;</span> 3 months</span>
+        </div>
+        <dl class="sao">
+          <dt>Situation</dt>
+          <dd>Development timelines ran about six months. I traced the lag to workflow handoffs and unclear ownership between stages.</dd>
+          <dt>Approach</dt>
+          <dd>I redesigned the end-to-end process and standardized it, so each stage had a clear owner and clear entry criteria.</dd>
+          <dt>Outcome</dt>
+          <dd>Development cycle times dropped by 50%, from six months to three.</dd>
+        </dl>
+      </article>
+
+      <!-- Case 4 -->
+      <article class="case">
+        <div class="case-top">
+          <div>
+            <span class="eyebrow">Global delivery</span>
+            <h3>Closing the gap between source and localized releases</h3>
+          </div>
+          <span class="chip">recurring lag <span class="arrow">&rarr;</span> eliminated</span>
+        </div>
+        <dl class="sao">
+          <dt>Situation</dt>
+          <dd>Localized releases consistently lagged the English source versions across five languages.</dd>
+          <dt>Approach</dt>
+          <dd>I traced the delay to vendor handoff friction and redesigned the workflow across Japanese, Korean, French, Spanish, and Chinese.</dd>
+          <dt>Outcome</dt>
+          <dd>The historical delivery lag was eliminated, with localized versions tracking the source release.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="track">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Track record</span>
+        <h2>Where the work was done.</h2>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-when">Mar 2024 - Present</div>
+        <div>
+          <div class="tl-co">Snowflake</div>
+          <div class="tl-place">Charlotte, NC (Remote)</div>
+          <div class="tl-roles">
+            <div class="tl-role"><span class="ry">Mar 2026 - Present</span><span>Certification Publication and Development Program Manager</span></div>
+            <div class="tl-role"><span class="ry">Mar 2025 - Mar 2026</span><span>Certification Development Program Manager</span></div>
+            <div class="tl-role"><span class="ry">Mar 2024 - Mar 2025</span><span>Exam Development Coordinator</span></div>
+          </div>
+          <span class="badge">Promoted twice in two years</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-when">Jun 2019 - Mar 2024</div>
+        <div>
+          <div class="tl-co">Esri</div>
+          <div class="tl-place">Charlotte, NC</div>
+          <div class="tl-roles">
+            <div class="tl-role"><span class="ry">&nbsp;</span><span>Certification Program Specialist and Senior Training Coordinator</span></div>
+          </div>
+          <p class="tl-note">Automated the end-to-end voucher workflow for a <strong>95% reduction</strong> in operational errors, and managed $50K per-program budgets across 8 or more releases a year.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-when">Jul 2017 - Apr 2019</div>
+        <div>
+          <div class="tl-co">Accenture</div>
+          <div class="tl-place">Arlington, VA</div>
+          <div class="tl-roles">
+            <div class="tl-role"><span class="ry">&nbsp;</span><span>Administrative Assistant</span></div>
+          </div>
+          <p class="tl-note">Supported operations for 200 or more employees and built advanced Excel analyses for business planning.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-when">Education</div>
+        <div>
+          <div class="tl-co">George Mason University</div>
+          <div class="tl-place">Volgenau School of Engineering, Fairfax, VA</div>
+          <p class="tl-note">Bachelor of Science, Applied Information Technology</p>
+        </div>
+      </div>
+
+      <div class="toolkit">
+        <span class="eyebrow">Toolkit</span>
+        <span class="tool">Jira</span>
+        <span class="tool">Smartsheet</span>
+        <span class="tool">Notion</span>
+        <span class="tool">PowerBI</span>
+        <span class="tool">Salesforce</span>
+        <span class="tool">SQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer class="contact">
+    <div class="wrap">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let's talk about the work.</h2>
+      <p>Open to Program Manager and AI operations roles where the job is to find what is slowing a team down and build the system that fixes it.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:rolandwilson.rlw@gmail.com">Email Roland</a>
+        <a class="btn btn-ghost" href="tel:+17573036297">+1 757-303-6297</a>
+      </div>
+      <div class="loc">Charlotte, NC (Remote)</div>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hero compression bars animate once on load
+    var sig = document.getElementById('sig');
+    if(sig && !prefersReduced){
+      requestAnimationFrame(function(){
+        setTimeout(function(){ sig.classList.add('reveal-on'); }, 250);
+      });
+    } else if(sig){
+      sig.classList.add('reveal-on');
+    }
+
+    // Case studies reveal on scroll
+    var cases = document.querySelectorAll('.case');
+    if(prefersReduced || !('IntersectionObserver' in window)){
+      cases.forEach(function(c){ c.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, {threshold:0.18, rootMargin:'0px 0px -40px 0px'});
+      cases.forEach(function(c){ io.observe(c); });
+    }
+  })();
+</script>
+</body>
+</html>
